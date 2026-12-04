@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSCO &amp; Tech — Suite de Valorización Automatizada + IA (GE605 UNI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="antialiased bg-[#070B14] text-slate-100 selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- HEADER CORPORATIVO DARK EXECUTIVE -->
+  <header class="sticky top-0 z-30 bg-[#080E1E]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg shadow-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-md shadow-sky-500/20 border border-sky-400/30">
+          UNI
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serif-title text-lg sm:text-xl font-bold text-slate-50 leading-tight">
+              Suite de Valorización Financiera &amp; IA
+            </h1>
+            <span id="badge-source" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Conectando...
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">
+            GE605 FIIS-UNI · Yahoo Finance Directo + Modelo Manual Excel + Redes Neuronales (Fundamental &amp; Bursátil)
+          </p>
+        </div>
+      </div>
+
+      <!-- Selector Ticker (9 Empresas IA/Semiconductores + Buscador Libre) + Acciones -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-[#0F172A] rounded-lg p-1 border border-slate-700/80" title="Buscar cualquier ticker de Yahoo Finance">
+          <input id="ticker-input" type="text" value="CSCO" maxlength="10"
+            onkeydown="if(event.key==='Enter') loadTickerFromInput()"
+            class="w-24 bg-transparent px-2 py-1 text-xs font-bold uppercase text-slate-100 placeholder-slate-500 focus:outline-none font-mono-num"
+            placeholder="Buscar..." />
+          <button onclick="loadTickerFromInput()"
+            class="px-2.5 py-1 bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold rounded-md transition">
+            Buscar
+          </button>
+        </div>
+
+        <div id="ticker-chips" class="flex flex-wrap items-center gap-1">
+          <button data-ticker="CSCO" onclick="switchTicker('CSCO')" title="Cisco Systems — Infraestructura de red" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/60">CSCO</button>
+          <button data-ticker="NVDA" onclick="switchTicker('NVDA')" title="NVIDIA — GPUs y sistemas IA" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">NVDA</button>
+          <button data-ticker="AVGO" onclick="switchTicker('AVGO')" title="Broadcom — Chips y redes IA" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">AVGO</button>
+          <button data-ticker="AMD" onclick="switchTicker('AMD')" title="AMD — CPUs y GPUs IA" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">AMD</button>
+          <button data-ticker="ASML" onclick="switchTicker('ASML')" title="ASML — Litografía EUV" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">ASML</button>
+          <button data-ticker="AMAT" onclick="switchTicker('AMAT')" title="Applied Materials — Equipos semiconductores" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">AMAT</button>
+          <button data-ticker="LRCX" onclick="switchTicker('LRCX')" title="Lam Research — Equipos semiconductores" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">LRCX</button>
+          <button data-ticker="INTC" onclick="switchTicker('INTC')" title="Intel — Chips y fundición" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">INTC</button>
+          <button data-ticker="KLAC" onclick="switchTicker('KLAC')" title="KLA Corporation — Control de procesos" class="ticker-chip px-2 py-1 text-xs font-semibold rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-200 border border-slate-700">KLAC</button>
+        </div>
+
+        <button onclick="refreshFromYahoo()"
+          class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0F172A] border border-slate-700 text-slate-200 hover:border-sky-400 hover:text-sky-300 transition flex items-center gap-1.5">
+          <span>↻</span><span>Yahoo Live</span>
+        </button>
+
+        <label class="cursor-pointer px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 hover:bg-amber-500/25 transition flex items-center gap-1">
+          <span>📤 Subir Excel</span>
+          <input id="header-excel-upload" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleExcelUpload(this)" />
+        </label>
+
+        <button onclick="downloadWorkbook()"
+          class="px-3 py-1.5 text-xs font-bold rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:from-emerald-400 hover:to-teal-400 transition shadow-sm shadow-emerald-500/20">
+          ⬇ Exportar .xlsx
+        </button>
+
+        <button onclick="retrainAll()"
+          class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 text-white hover:from-sky-400 hover:to-blue-500 transition shadow-sm shadow-sky-500/20">
+          🧠 Reentrenar IA
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra secundaria info empresa + pestañas -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1 overflow-x-auto">
+        <button id="tab-btn-comp" onclick="showTab('comp')" class="nav-tab active px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+          1. Comparador &amp; Veredicto
+        </button>
+        <button id="tab-btn-fund" onclick="showTab('fund')" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+          2. Valorización &amp; Simulador DCF
+        </button>
+        <button id="tab-btn-burs" onclick="showTab('burs')" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+          3. Predicción Bursátil IA
+        </button>
+        <button id="tab-btn-man" onclick="showTab('man')" class="nav-tab px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+          4. Modo Manual Excel &amp; Auditoría
+        </button>
+      </div>
+
+      <div id="company-meta-bar" class="text-[11px] text-slate-400 py-1.5 font-mono-num">
+        Cargando datos de mercado...
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER DE ESTADO / CARGA -->
+  <div id="status-bar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mt-3">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-200 text-xs font-medium shadow-sm">
+      <span class="loader-spin"></span>
+      <span id="status-text">Procesando...</span>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: COMPARADOR ESTRELLA (IA vs MANUAL vs MERCADO) & VEREDICTO -->
+    <!-- =================================================================== -->
+    <section id="tab-comp" class="space-y-6">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="card-panel p-4 border-l-4 border-l-slate-400">
+          <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Precio Spot Mercado</div>
+          <div id="kpi-mkt-price" class="text-2xl font-extrabold font-mono-num text-slate-50 mt-1">—</div>
+          <div id="kpi-mkt-sub" class="text-xs text-slate-400 mt-1">Yahoo Finance Live</div>
+        </div>
+
+        <div class="card-panel p-4 border-l-4 border-l-amber-400">
+          <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Manual (GE605 Excel)</div>
+          <div id="kpi-manual-wfv" class="text-2xl font-extrabold font-mono-num text-amber-300 mt-1">—</div>
+          <div id="kpi-manual-dcf" class="text-xs text-slate-400 mt-1">DCF Base: —</div>
+        </div>
+
+        <div class="card-panel p-4 border-l-4 border-l-sky-400">
+          <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Sistema IA (Red Neuronal)</div>
+          <div id="kpi-ia-wfv" class="text-2xl font-extrabold font-mono-num text-sky-300 mt-1">—</div>
+          <div id="kpi-ia-dcf" class="text-xs text-slate-400 mt-1">DCF IA: —</div>
+        </div>
+
+        <div class="card-panel p-4 border-l-4 border-l-indigo-400">
+          <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">IA Bursátil (30d)</div>
+          <div id="kpi-burs-30d" class="text-2xl font-extrabold font-mono-num text-indigo-300 mt-1">—</div>
+          <div id="kpi-burs-t1" class="text-xs text-slate-400 mt-1">T+1: —</div>
+        </div>
+
+        <div id="verdict-card" class="card-panel p-4 border-l-4 border-l-emerald-400 bg-gradient-to-br from-emerald-500/10 to-[#0E1629]">
+          <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Recomendación Automática</div>
+          <div id="kpi-verdict" class="text-lg font-extrabold text-emerald-300 mt-1 leading-tight">—</div>
+          <div id="kpi-verdict-sub" class="text-[11px] text-slate-300 mt-1 line-clamp-2">—</div>
+        </div>
+      </div>
+
+      <!-- Football Field + Zona de Decisión -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card-panel p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50">Football Field — 6 Métodos vs Mercado</h2>
+              <p class="text-xs text-slate-400">Comparación instantánea de valor intrínseco por acción bajo modelo activo</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25">GE605 FIIS</span>
+          </div>
+          <div id="plot-football-field" class="w-full h-[360px]"></div>
+        </div>
+
+        <div class="lg:col-span-5 card-panel p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50">Zonas de Decisión (Compra / Mantener / Toma)</h2>
+            <p class="text-xs text-slate-400 mb-3">Termómetro frente al precio spot y consenso de analistas</p>
+            <div id="plot-decision-zones" class="w-full h-[215px]"></div>
+          </div>
+          <div id="verdict-detail-box" class="mt-3 p-3.5 rounded-xl bg-[#090F1E] border border-slate-800 text-xs text-slate-300 leading-relaxed">
+            Cargando recomendación...
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla Comparador Estrella: IA vs Manual vs Consenso -->
+      <div class="card-panel p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50">
+              Tabla Comparativa Estrella: Sistema IA Entrenado vs Método Manual (Excel GE605) vs Mercado
+            </h2>
+            <p class="text-xs text-slate-400">
+              Evaluación paralela aplicando idéntica tasa WACC, deuda neta y múltiplos sectoriales sobre cada proyección de ingresos.
+            </p>
+          </div>
+          <span id="wacc-pill-comp" class="text-xs font-mono-num font-semibold px-3 py-1 rounded-full bg-[#090F1E] border border-slate-700 text-sky-300">
+            WACC: —
+          </span>
+        </div>
+        <div class="table-scroll">
+          <table class="fin-table" id="table-comparator"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: VALORIZACIÓN FUNDAMENTAL, SLIDERS WACC/g & 6 MÉTODOS    -->
+    <!-- =================================================================== -->
+    <section id="tab-fund" class="hidden space-y-6">
+      <!-- Simulador en Vivo + Matriz Sensibilidad -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card-panel p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50">Simulador Interactivo DCF &amp; WACC</h2>
+            <select id="sim-source" onchange="triggerSimulate()"
+              class="text-xs font-semibold border border-slate-700 rounded-lg px-2.5 py-1.5 bg-[#090F1E] text-slate-100 focus:outline-none focus:border-sky-400">
+              <option value="manual_ge605">Base: Consenso / Excel GE605</option>
+              <option value="ml_mlp">Base: Red Neuronal MLP</option>
+              <option value="ml_linear">Base: Regresión Ridge Estacional</option>
+            </select>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between font-semibold text-slate-300 mb-1">
+                <span>WACC / Costo de Capital (K<sub>o</sub>)</span>
+                <span id="lbl-ko" class="font-mono-num text-sky-300 font-bold">8.55%</span>
+              </div>
+              <input id="rng-ko" type="range" min="5.5" max="14.5" step="0.05" value="8.55"
+                class="w-full" oninput="onSliderMove()" onchange="triggerSimulate()" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-0.5">
+                <span>5.5%</span>
+                <span id="lbl-ko-auto">CAPM Auto: —</span>
+                <span>14.5%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold text-slate-300 mb-1">
+                <span>Tasa Impositiva Efectiva (t)</span>
+                <span id="lbl-tax" class="font-mono-num text-sky-300 font-bold">17.5%</span>
+              </div>
+              <input id="rng-tax" type="range" min="10.0" max="32.0" step="0.5" value="17.5"
+                class="w-full" oninput="onSliderMove()" onchange="triggerSimulate()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold text-slate-300 mb-1">
+                <span>Crecimiento Perpetuo (g)</span>
+                <span id="lbl-g" class="font-mono-num text-sky-300 font-bold">3.5%</span>
+              </div>
+              <input id="rng-g" type="range" min="1.0" max="6.0" step="0.1" value="3.5"
+                class="w-full" oninput="onSliderMove()" onchange="triggerSimulate()" />
+            </div>
+          </div>
+
+          <!-- Puente Enterprise Value -> Equity -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800 text-xs">
+            <div class="p-2.5 rounded-lg bg-[#090F1E] border border-slate-800">
+              <div class="text-slate-400">VP Flujos (5 años)</div>
+              <div id="sim-vp-fcf" class="font-mono-num font-bold text-slate-100 mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#090F1E] border border-slate-800">
+              <div class="text-slate-400">VP Valor Terminal</div>
+              <div id="sim-vp-tv" class="font-mono-num font-bold text-slate-100 mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#090F1E] border border-slate-800">
+              <div class="text-slate-400">Enterprise Value</div>
+              <div id="sim-ev" class="font-mono-num font-bold text-sky-300 mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#090F1E] border border-slate-800">
+              <div class="text-slate-400">(-) Deuda Neta MRQ</div>
+              <div id="sim-nd" class="font-mono-num font-bold text-slate-100 mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-sky-500/15 border border-sky-500/30">
+              <div class="text-sky-300 font-semibold">Equity Value DCF</div>
+              <div id="sim-eq" class="font-mono-num font-extrabold text-sky-200 mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30">
+              <div class="text-emerald-300 font-semibold">Precio DCF / Acción</div>
+              <div id="sim-dcf-px" class="font-mono-num font-extrabold text-lg text-emerald-300 mt-0.5">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 card-panel p-5">
+          <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50">Matriz de Sensibilidad DCF (WACC vs g)</h2>
+          <p class="text-xs text-slate-400 mb-3">Precio por acción ($ USD) variando K<sub>o</sub> y tasa terminal g alrededor del escenario simulado</p>
+          <div class="table-scroll">
+            <table class="fin-table" id="table-sensitivity"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ventas Anuales + ML Trimestral -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-panel p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-serif-title text-base font-bold text-slate-50">Ingresos Históricos vs Proyección 5 Años</h2>
+              <p class="text-xs text-slate-400">Manual GE605 vs Red Neuronal MLP vs Ridge Estacional ($M)</p>
+            </div>
+            <span id="ml-fund-badge" class="text-[11px] font-mono-num font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              MLP MAPE —
+            </span>
+          </div>
+          <div id="plot-annual-sales" class="w-full h-[310px]"></div>
+        </div>
+
+        <div class="card-panel p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-serif-title text-base font-bold text-slate-50">Serie Trimestral: Real vs Red Neuronal MLP</h2>
+              <p class="text-xs text-slate-400">Ajuste histórico backtest y proyección trimestral futura ($M)</p>
+            </div>
+            <span id="ml-obs-badge" class="text-[11px] font-mono-num font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              — trimestres
+            </span>
+          </div>
+          <div id="plot-quarterly-sales" class="w-full h-[310px]"></div>
+        </div>
+      </div>
+
+      <!-- 6 Métodos Tarjetas + Peers -->
+      <div class="card-panel p-5">
+        <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50 mb-3">Desglose de los 6 Métodos de Valorización (GE605)</h2>
+        <div id="cards-6-methods" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <div class="card-panel p-5">
+        <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50 mb-1">Múltiplos Comparables de Pares Tecnológicos (Yahoo Finance)</h2>
+        <p class="text-xs text-slate-400 mb-3">Empresas comparables del sector para PER, EV/EBITDA y Price/Sales</p>
+        <div class="table-scroll">
+          <table class="fin-table" id="table-peers"></table>
+        </div>
+      </div>
+
+      <!-- Estados Financieros Proyectados (3 subtabs) -->
+      <div class="card-panel p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif-title text-base sm:text-lg font-bold text-slate-50">Estados Financieros Proyectados (5 Años)</h2>
+            <p class="text-xs text-slate-400">Balance General cuadrado exactamente al centavo (Efectivo = Pasivo + Patrimonio − Activos No Caja)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="subbtn-er" onclick="showFinSubtab('er')" class="subtab-btn active">Estado de Resultados</button>
+            <button id="subbtn-fcf" onclick="showFinSubtab('fcf')" class="subtab-btn">Flujo de Caja Libre (FCF)</button>
+            <button id="subbtn-bs" onclick="showFinSubtab('bs')" class="subtab-btn">Balance General</button>
+            <button onclick="exportActiveFinCsv()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#090F1E] border border-slate-700 text-slate-200 hover:border-sky-400 hover:text-sky-300 transition">
+              ⬇ CSV
+            </button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="fin-table" id="table-financials"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: PREDICCIÓN BURSÁTIL DIARIA CON IA (HGB + MLP)            -->
+    <!-- =================================================================== -->
+    <section id="tab-burs" class="hidden space-y-6">
+      <div class="card-panel p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-title text-lg font-bold text-slate-50">Predictor Bursátil ML (HistGradientBoosting + Red Neuronal MLP)</h2>
+          <p class="text-xs text-slate-400">Entrenado sobre 5 años de precios diarios Yahoo Finance con 19 indicadores técnicos (RSI, MACD, Bollinger, ATR, SMAs)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="burs-ticker" onchange="loadBursatil(false)" class="text-xs font-bold border border-slate-700 rounded-lg px-2.5 py-1.5 bg-[#090F1E] text-slate-100 focus:outline-none focus:border-sky-400">
+            <option value="CSCO">CSCO — Cisco Systems</option>
+            <option value="NVDA">NVDA — NVIDIA</option>
+            <option value="AVGO">AVGO — Broadcom</option>
+            <option value="AMD">AMD — AMD</option>
+            <option value="ASML">ASML — ASML Holding</option>
+            <option value="AMAT">AMAT — Applied Materials</option>
+            <option value="LRCX">LRCX — Lam Research</option>
+            <option value="INTC">INTC — Intel</option>
+            <option value="KLAC">KLAC — KLA Corporation</option>
+          </select>
+          <select id="burs-days" onchange="loadBursatil(false)" class="text-xs font-semibold border border-slate-700 rounded-lg px-2.5 py-1.5 bg-[#090F1E] text-slate-100 focus:outline-none focus:border-sky-400">
+            <option value="15">Horizonte: 15 días hábiles</option>
+            <option value="30" selected>Horizonte: 30 días hábiles</option>
+            <option value="45">Horizonte: 45 días hábiles</option>
+          </select>
+          <span id="burs-period-lbl" class="text-[11px] font-mono-num text-slate-400 px-2">—</span>
+          <button onclick="exportBursatilCsv()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#090F1E] border border-slate-700 text-slate-200 hover:border-sky-400 hover:text-sky-300 transition">
+            ⬇ CSV Proyección
+          </button>
+        </div>
+      </div>
+
+      <!-- Métricas Bursátiles -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="card-panel p-3.5 border-l-4 border-l-sky-400">
+          <div class="text-[11px] text-slate-400 font-semibold">Pronóstico T+1</div>
+          <div id="burs-t1-px" class="text-xl font-extrabold font-mono-num text-sky-300 mt-1">—</div>
+          <div id="burs-t1-pct" class="text-xs font-mono-num text-slate-400">—</div>
+        </div>
+        <div class="card-panel p-3.5">
+          <div class="text-[11px] text-slate-400 font-semibold">Banda T+1 (±MAE)</div>
+          <div id="burs-t1-band" class="text-sm font-bold font-mono-num text-slate-100 mt-2">—</div>
+        </div>
+        <div class="card-panel p-3.5">
+          <div class="text-[11px] text-slate-400 font-semibold">RMSE Test ($)</div>
+          <div id="burs-rmse" class="text-xl font-extrabold font-mono-num text-slate-100 mt-1">—</div>
+        </div>
+        <div class="card-panel p-3.5">
+          <div class="text-[11px] text-slate-400 font-semibold">MAE / MAPE Test</div>
+          <div id="burs-mae" class="text-lg font-extrabold font-mono-num text-slate-100 mt-1">—</div>
+          <div id="burs-mape" class="text-xs font-mono-num text-slate-400">—</div>
+        </div>
+        <div class="card-panel p-3.5">
+          <div class="text-[11px] text-slate-400 font-semibold">R² Precio Test</div>
+          <div id="burs-r2" class="text-xl font-extrabold font-mono-num text-emerald-300 mt-1">—</div>
+        </div>
+        <div class="card-panel p-3.5">
+          <div class="text-[11px] text-slate-400 font-semibold">Precisión Direccional</div>
+          <div id="burs-dir" class="text-xl font-extrabold font-mono-num text-indigo-300 mt-1">—</div>
+        </div>
+      </div>
+
+      <!-- Gráficas bursátiles -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card-panel p-5">
+          <h3 class="font-serif-title text-base font-bold text-slate-50 mb-1">Precio Reciente + Proyección con Banda de Error</h3>
+          <p class="text-xs text-slate-400 mb-2">Últimos 60 días hábiles reales y trayectoria proyectada con banda ±MAE√t</p>
+          <div id="plot-burs-proj" class="w-full h-[330px]"></div>
+        </div>
+        <div class="lg:col-span-5 card-panel p-5">
+          <h3 class="font-serif-title text-base font-bold text-slate-50 mb-1">Validación Out-of-Sample (Real vs IA)</h3>
+          <p class="text-xs text-slate-400 mb-2">Desempeño sobre el tramo final de prueba fuera de muestra</p>
+          <div id="plot-burs-val" class="w-full h-[330px]"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card-panel p-5">
+          <h3 class="font-serif-title text-base font-bold text-slate-50 mb-1">Top 8 Indicadores Técnicos Influyentes</h3>
+          <p class="text-xs text-slate-400 mb-2">Correlación absoluta con el retorno diario siguiente</p>
+          <div id="plot-burs-feats" class="w-full h-[290px]"></div>
+        </div>
+        <div class="lg:col-span-7 card-panel p-5">
+          <h3 class="font-serif-title text-base font-bold text-slate-50 mb-2">Tabla de Pronóstico Diario</h3>
+          <div class="table-scroll max-h-[290px]">
+            <table class="fin-table" id="table-bursatil"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: MODO MANUAL EXCEL & AUDITORÍA                            -->
+    <!-- =================================================================== -->
+    <section id="tab-man" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 card-panel p-5 space-y-4">
+          <h2 class="font-serif-title text-lg font-bold text-slate-50">Modo Híbrido: Sube tu Excel Manual (GE605)</h2>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            La app funciona <b>100% automática desde Yahoo Finance</b>, pero también puedes cargar un archivo Excel manual (por ejemplo con la estructura de <code class="px-1.5 py-0.5 rounded bg-[#090F1E] border border-slate-700 text-sky-300">Estados Financieros Base</code> o <code class="px-1.5 py-0.5 rounded bg-[#090F1E] border border-slate-700 text-sky-300">Datos_Trimestrales</code>). La app reentrenará la Red Neuronal MLP con tu archivo y recalculará los 6 métodos al instante.
+          </p>
+
+          <div class="border-2 border-dashed border-sky-500/40 rounded-xl p-6 text-center bg-sky-500/5 hover:bg-sky-500/10 transition">
+            <div class="text-sm font-bold text-sky-300 mb-1">Selecciona o arrastra tu archivo .xlsx</div>
+            <div class="text-xs text-slate-400 mb-3">Compatible con nuestra plantilla CSCO y libros contables del curso</div>
+            <label class="inline-block cursor-pointer px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-bold hover:from-sky-400 hover:to-blue-500 transition shadow-sm shadow-sky-500/20">
+              Elegir archivo Excel (.xlsx)
+              <input id="manual-excel-input" type="file" accept=".xlsx,.xls" class="hidden" onchange="handleExcelUpload(this)" />
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadTemplateExcel()"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#090F1E] border border-slate-700 text-slate-200 hover:border-sky-400 hover:text-sky-300 transition">
+              ⬇ Descargar Plantilla Excel de Ejemplo
+            </button>
+            <button onclick="resetToAutoYahoo()"
+              class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25 transition">
+              ↻ Volver a Modo Automático (Yahoo Finance Live)
+            </button>
+          </div>
+
+          <div id="manual-status-box" class="p-3 rounded-lg bg-[#090F1E] border border-slate-800 text-xs text-slate-300">
+            Modo activo: Automático desde Yahoo Finance.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 card-panel p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif-title text-lg font-bold text-slate-50">Auditoría de Parámetros &amp; Yahoo Finance Live</h2>
+            <span id="audit-ts" class="text-[11px] font-mono-num text-slate-400">—</span>
+          </div>
+          <p class="text-xs text-slate-400">Verificación transparente de parámetros de entrada, CAPM WACC, deuda neta y métricas del sistema entrenado.</p>
+          <div class="table-scroll max-h-[370px]">
+            <table class="fin-table" id="table-audit"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-8 pt-4 text-center text-[11px] text-slate-500 border-t border-slate-800/80">
+    Universidad Nacional de Ingeniería (FIIS-UNI) · Curso GE605 Ingeniería Financiera · Datos en vivo vía Yahoo Finance &amp; Scikit-Learn ML
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

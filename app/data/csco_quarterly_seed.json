@@ -1,0 +1,289 @@
+[
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2017,
+    "period": "FY2017-Q1",
+    "end_date": "2016-10-29",
+    "revenue_m": 12352.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2017,
+    "period": "FY2017-Q2",
+    "end_date": "2017-01-28",
+    "revenue_m": 11580.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2017,
+    "period": "FY2017-Q3",
+    "end_date": "2017-04-29",
+    "revenue_m": 11940.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2017,
+    "period": "FY2017-Q4",
+    "end_date": "2017-07-29",
+    "revenue_m": 12133.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2018,
+    "period": "FY2018-Q1",
+    "end_date": "2017-10-28",
+    "revenue_m": 12136.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2018,
+    "period": "FY2018-Q2",
+    "end_date": "2018-01-27",
+    "revenue_m": 11887.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2018,
+    "period": "FY2018-Q3",
+    "end_date": "2018-04-28",
+    "revenue_m": 12463.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2018,
+    "period": "FY2018-Q4",
+    "end_date": "2018-07-28",
+    "revenue_m": 12844.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2019,
+    "period": "FY2019-Q1",
+    "end_date": "2018-10-27",
+    "revenue_m": 13072.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2019,
+    "period": "FY2019-Q2",
+    "end_date": "2019-01-26",
+    "revenue_m": 12446.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2019,
+    "period": "FY2019-Q3",
+    "end_date": "2019-04-27",
+    "revenue_m": 12958.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2019,
+    "period": "FY2019-Q4",
+    "end_date": "2019-07-27",
+    "revenue_m": 13428.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2020,
+    "period": "FY2020-Q1",
+    "end_date": "2019-10-26",
+    "revenue_m": 13159.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2020,
+    "period": "FY2020-Q2",
+    "end_date": "2020-01-25",
+    "revenue_m": 12005.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2020,
+    "period": "FY2020-Q3",
+    "end_date": "2020-04-25",
+    "revenue_m": 11983.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2020,
+    "period": "FY2020-Q4",
+    "end_date": "2020-07-25",
+    "revenue_m": 12154.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2021,
+    "period": "FY2021-Q1",
+    "end_date": "2020-10-24",
+    "revenue_m": 11929.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2021,
+    "period": "FY2021-Q2",
+    "end_date": "2021-01-23",
+    "revenue_m": 11960.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2021,
+    "period": "FY2021-Q3",
+    "end_date": "2021-05-01",
+    "revenue_m": 12803.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2021,
+    "period": "FY2021-Q4",
+    "end_date": "2021-07-31",
+    "revenue_m": 13126.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2022,
+    "period": "FY2022-Q1",
+    "end_date": "2021-10-30",
+    "revenue_m": 12900.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2022,
+    "period": "FY2022-Q2",
+    "end_date": "2022-01-29",
+    "revenue_m": 12720.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2022,
+    "period": "FY2022-Q3",
+    "end_date": "2022-04-30",
+    "revenue_m": 12835.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2022,
+    "period": "FY2022-Q4",
+    "end_date": "2022-07-30",
+    "revenue_m": 13102.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2023,
+    "period": "FY2023-Q1",
+    "end_date": "2022-10-29",
+    "revenue_m": 13632.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2023,
+    "period": "FY2023-Q2",
+    "end_date": "2023-01-28",
+    "revenue_m": 13592.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2023,
+    "period": "FY2023-Q3",
+    "end_date": "2023-04-29",
+    "revenue_m": 14571.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2023,
+    "period": "FY2023-Q4",
+    "end_date": "2023-07-29",
+    "revenue_m": 15203.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2024,
+    "period": "FY2024-Q1",
+    "end_date": "2023-10-28",
+    "revenue_m": 14668.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2024,
+    "period": "FY2024-Q2",
+    "end_date": "2024-01-27",
+    "revenue_m": 12791.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2024,
+    "period": "FY2024-Q3",
+    "end_date": "2024-04-27",
+    "revenue_m": 12702.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2024,
+    "period": "FY2024-Q4",
+    "end_date": "2024-07-27",
+    "revenue_m": 13642.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2025,
+    "period": "FY2025-Q1",
+    "end_date": "2024-10-26",
+    "revenue_m": 13841.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2025,
+    "period": "FY2025-Q2",
+    "end_date": "2025-01-25",
+    "revenue_m": 13991.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2025,
+    "period": "FY2025-Q3",
+    "end_date": "2025-04-26",
+    "revenue_m": 14149.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2025,
+    "period": "FY2025-Q4",
+    "end_date": "2025-07-26",
+    "revenue_m": 14673.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2026,
+    "period": "FY2026-Q1",
+    "end_date": "2025-10-25",
+    "revenue_m": 14883.0
+  },
+  {
+    "quarter_num": 2,
+    "fiscal_year": 2026,
+    "period": "FY2026-Q2",
+    "end_date": "2026-01-24",
+    "revenue_m": 15350.0
+  },
+  {
+    "quarter_num": 3,
+    "fiscal_year": 2026,
+    "period": "FY2026-Q3",
+    "end_date": "2026-04-25",
+    "revenue_m": 15840.0
+  },
+  {
+    "quarter_num": 4,
+    "fiscal_year": 2026,
+    "period": "FY2026-Q4",
+    "end_date": "2026-07-25",
+    "revenue_m": 17252.0
+  },
+  {
+    "quarter_num": 1,
+    "fiscal_year": 2027,
+    "period": "FY2027-Q1",
+    "end_date": "2026-10-24",
+    "revenue_m": 18520.0
+  }
+]

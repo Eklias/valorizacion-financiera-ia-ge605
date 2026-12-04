@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #070B14;
+  --bg-elevated: #0B1222;
+  --card: #0E1629;
+  --card-soft: #121D34;
+  --border: #1E293B;
+  --border-bright: #334155;
+  --ink: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --muted: #94A3B8;
+  --accent: #38BDF8;
+  --accent-blue: #3B82F6;
+  --accent-emerald: #34D399;
+  --accent-amber: #FBBF24;
+  --accent-rose: #FB7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56, 189, 248, 0.09), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 0%, rgba(59, 130, 246, 0.08), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16, 185, 129, 0.04), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.font-serif-title {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-panel {
+  background: linear-gradient(180deg, rgba(16, 26, 48, 0.96) 0%, rgba(12, 19, 36, 0.98) 100%);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.nav-tab {
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.nav-tab.active {
+  color: #38BDF8;
+  border-bottom-color: #38BDF8;
+  background: rgba(56, 189, 248, 0.08);
+  font-weight: 700;
+}
+
+.subtab-btn {
+  border-radius: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94A3B8;
+  background: #0F172A;
+  border: 1px solid #1E293B;
+  transition: all 0.15s ease;
+}
+
+.subtab-btn:hover {
+  color: #F8FAFC;
+  border-color: #334155;
+  background: #16223B;
+}
+
+.subtab-btn.active {
+  color: #070B14;
+  background: linear-gradient(135deg, #38BDF8 0%, #3B82F6 100%);
+  border-color: #38BDF8;
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+}
+
+.table-scroll {
+  max-height: 500px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #090F1E;
+}
+
+.table-scroll::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: #090F1E;
+}
+
+.table-scroll::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+table.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  color: #E2E8F0;
+}
+
+table.fin-table thead th {
+  position: sticky;
+  top: 0;
+  background: #0B1326;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid #334155;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+table.fin-table tbody td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.75);
+  white-space: nowrap;
+}
+
+table.fin-table tbody tr:hover td {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+table.fin-table tbody tr.row-highlight {
+  background: rgba(56, 189, 248, 0.12);
+  font-weight: 700;
+  color: #7DD3FC;
+}
+
+table.fin-table tbody tr.row-total {
+  background: rgba(16, 185, 129, 0.12);
+  font-weight: 700;
+  color: #6EE7B7;
+  border-top: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+input[type='range'] {
+  accent-color: #38BDF8;
+  cursor: pointer;
+}
+
+.ticker-chip {
+  transition: all 0.15s ease;
+}
+
+.loader-spin {
+  border: 2.5px solid rgba(56, 189, 248, 0.18);
+  border-top-color: #38BDF8;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 0.75s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
